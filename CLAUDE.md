@@ -103,24 +103,30 @@ _Last rewritten 2026-12-01 at main `eb10bff`._
      translating. Compare canonical names, never raw labels.
 4. **Intern-intro completeness** comes from `coach_summary`, because the
    intro never writes `coach_ilp_final`.
-5. **Pre-fill textareas server-side.** Don't use `updateTextAreaInput`: the
+5. **Module servers live for the whole login.** The review UI is rebuilt per
+   resident, but module servers are not. Any module that holds state (like
+   `gmed::mod_miles_rating_server`) must reset when the resident changes;
+   the rating module gets `reset_key = record_id` for this. Without it, one
+   resident's milestone ratings showed up on the next (Dec 2026).
+6. **Pre-fill textareas server-side.** Don't use `updateTextAreaInput`: the
    router rebuilds the review UI on every open, so updates get dropped and
    reopened reviews show blank. Use `coach_note_*` from `section_shell.R`.
-6. **Repeating instruments.** Every write needs the correct
+7. **Repeating instruments.** Every write needs the correct
    `redcap_repeat_instrument` + `redcap_repeat_instance`. A wrong instance
    silently overwrites another review.
-7. **Bootstrap 5.** Badge classes are `text-bg-*`, not BS4 `badge-*`.
-8. **Fonts.** Don't pass `base_font = "Inter"` to roundsui: it drops the
+8. **Bootstrap 5.** Badge classes are `text-bg-*`, not BS4 `badge-*`.
+9. **Fonts.** Don't pass `base_font = "Inter"` to roundsui: it drops the
    fallback stack, so machines without Inter render a serif.
-9. **Preparedness labels** (`s_e_prep_*`) are hardcoded to match ind.dash's
-   `.PREP_LABELS`/`.PREP_SCALE`. The RDM dictionary labels are off by one.
-   Keep the two apps in sync.
+10. **Preparedness labels** (`s_e_prep_*`) are hardcoded to match ind.dash's
+    `.PREP_LABELS`/`.PREP_SCALE`. The RDM dictionary labels are off by one.
+    Keep the two apps in sync.
 
 ## Dependencies & deploy
 
 - Pinned by GitHub SHA in `renv.lock` **and** `manifest.json`: gmed
-  0.0.4 (`d310982`), reviewkit 0.3.2 (`bac603b`), amiontools 0.2.1
-  (`e7336d9`), roundsui (`61b1e2e`).
+  0.0.7 (`ffaafe1`, branch `miles-rating-reset`), reviewkit 0.3.2
+  (`bac603b`), amiontools 0.2.1 (`e7336d9`), roundsui (`61b1e2e`),
+  iteviz 0.1.0 (`8eb97af`).
 - After a re-pin, run `rsconnect::writeManifest()` as well. Connect installs
   from the manifest.
   - Re-pin recipe: a scratch library holding exactly the lockfile's GitHub
