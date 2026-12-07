@@ -208,18 +208,19 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "amiontools",
         "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "e7336d9",
+        "RemotePkgRef": "fbuckhold3/amiontools@e7336d989faeb3daad92a1d16cbf687993f6f833",
+        "RemoteRef": "e7336d989faeb3daad92a1d16cbf687993f6f833",
         "RemoteSha": "e7336d989faeb3daad92a1d16cbf687993f6f833",
         "GithubRepo": "amiontools",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "e7336d9",
+        "GithubRef": "e7336d989faeb3daad92a1d16cbf687993f6f833",
         "GithubSHA1": "e7336d989faeb3daad92a1d16cbf687993f6f833",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-17 23:31:29 UTC; home_base",
+        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
         "Author": "Fred Buckhold [aut, cre]",
         "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
         "Depends": "R (>= 4.1.0)",
-        "Built": "R 4.6.0; ; 2026-11-17 23:31:29 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
       }
     },
     "askpass": {
@@ -1107,7 +1108,7 @@
       "description": {
         "Package": "gmed",
         "Title": "What the Package Does (One Line, Title Case)",
-        "Version": "0.0.4",
+        "Version": "0.0.7",
         "Authors@R": "\n    person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
         "Description": "What the package does (one paragraph).",
         "License": "MIT + file LICENSE",
@@ -1122,17 +1123,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "gmed",
         "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "d31098277750277fbe7383b73709a02e0c7561e4",
-        "RemoteSha": "d31098277750277fbe7383b73709a02e0c7561e4",
+        "RemotePkgRef": "fbuckhold3/gmed@ffaafe15c9104386cce137faf26ea5bca7790f2b",
+        "RemoteRef": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
+        "RemoteSha": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
         "GithubRepo": "gmed",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "d31098277750277fbe7383b73709a02e0c7561e4",
-        "GithubSHA1": "d31098277750277fbe7383b73709a02e0c7561e4",
+        "GithubRef": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
+        "GithubSHA1": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-17 23:30:23 UTC; home_base",
+        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
         "Author": "First Last [aut, cre]",
         "Maintainer": "First Last <first.last@example.com>",
-        "Built": "R 4.6.0; ; 2026-11-17 23:30:24 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
       }
     },
     "gtable": {
@@ -1393,21 +1395,24 @@
         "Config/testthat/edition": "3",
         "Roxygen": "list(markdown = TRUE)",
         "Config/roxygen2/version": "8.0.0",
-        "Author": "Fred Buckhold [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-9049-3870>)",
-        "Maintainer": "Fred Buckhold <fbuckhold3@users.noreply.github.com>",
-        "Built": "R 4.6.0; ; 2026-10-31 16:27:47 UTC; unix",
         "RemoteType": "github",
         "RemoteHost": "api.github.com",
-        "RemoteUsername": "fbuckhold3",
         "RemoteRepo": "im-ite-analyzer",
-        "RemoteSubdir": "r/iteviz",
-        "RemoteRef": "main",
+        "RemoteUsername": "fbuckhold3",
+        "RemotePkgRef": "fbuckhold3/im-ite-analyzer/r/iteviz@8eb97af5ccd48ea08b5af16af99b956b8343f530",
+        "RemoteRef": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
         "RemoteSha": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
-        "GithubHost": "api.github.com",
+        "RemoteSubdir": "r/iteviz",
         "GithubRepo": "im-ite-analyzer",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "main",
-        "GithubSHA1": "8eb97af5ccd48ea08b5af16af99b956b8343f530"
+        "GithubRef": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
+        "GithubSHA1": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
+        "GithubSubdir": "r/iteviz",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
+        "Author": "Fred Buckhold [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-9049-3870>)",
+        "Maintainer": "Fred Buckhold <fbuckhold3@users.noreply.github.com>",
+        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
       }
     },
     "jquerylib": {
@@ -2241,6 +2246,7 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "reviewkit",
         "RemoteUsername": "fbuckhold3",
+        "RemotePkgRef": "fbuckhold3/reviewkit@bac603bc9a70f99e332d98f67ef3704dbf97bfe8",
         "RemoteRef": "bac603bc9a70f99e332d98f67ef3704dbf97bfe8",
         "RemoteSha": "bac603bc9a70f99e332d98f67ef3704dbf97bfe8",
         "GithubRepo": "reviewkit",
@@ -2248,10 +2254,10 @@
         "GithubRef": "bac603bc9a70f99e332d98f67ef3704dbf97bfe8",
         "GithubSHA1": "bac603bc9a70f99e332d98f67ef3704dbf97bfe8",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-17 23:30:28 UTC; home_base",
+        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
         "Author": "Fred Buckhold [aut, cre]",
         "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
-        "Built": "R 4.6.0; ; 2026-11-17 23:30:28 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
       }
     },
     "rlang": {
@@ -2338,17 +2344,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "roundsui",
         "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "master",
+        "RemotePkgRef": "fbuckhold3/roundsui@61b1e2ea5e",
+        "RemoteRef": "61b1e2ea5e",
         "RemoteSha": "61b1e2ea5edb3dd5896d02484bf089fa8cd9e9d5",
         "GithubRepo": "roundsui",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "master",
+        "GithubRef": "61b1e2ea5e",
         "GithubSHA1": "61b1e2ea5edb3dd5896d02484bf089fa8cd9e9d5",
         "NeedsCompilation": "no",
-        "Packaged": "2026-08-15 01:00:33 UTC; home_base",
+        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
         "Author": "Fred Buckhold [aut, cre]",
         "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
-        "Built": "R 4.6.0; ; 2026-08-15 01:00:33 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
       }
     },
     "sass": {
@@ -3097,10 +3104,10 @@
       "checksum": "a6c1da70959de6db2eab323e2477596a"
     },
     "app.R": {
-      "checksum": "443143711e43fd9c83103989faea9c4f"
+      "checksum": "f339be82aab45fb0c7577e106fdc719a"
     },
     "CLAUDE.md": {
-      "checksum": "30a1ae79bc550e46993b1a80aaeeffae"
+      "checksum": "4cc3023477a20b9154ed12beef0eb0b6"
     },
     "DEPLOYMENT.md": {
       "checksum": "3ae0f05b13529a99b224067392552a18"
@@ -3110,6 +3117,9 @@
     },
     "docs/.DS_Store": {
       "checksum": "194577a7e20bdcc7afbb718f502c134c"
+    },
+    "docs/design_spec_2025.md": {
+      "checksum": "30a1ae79bc550e46993b1a80aaeeffae"
     },
     "docs/redcap_reference_guide.md": {
       "checksum": "fcd28144a40e732671f97b69a684fd48"
@@ -3126,11 +3136,14 @@
     "LICENSE": {
       "checksum": "3a5da46d6c9156f0b71c0348eace5cf2"
     },
+    "manifest.json": {
+      "checksum": "cc03dfd2935e5c1f51eb854541de51db"
+    },
     "period_structure_spec.md": {
       "checksum": "f67b34aa09986ee52b5e77edaf1f3b72"
     },
     "R/globals.R": {
-      "checksum": "72d568d9ac20feabe10750699417e469"
+      "checksum": "8661b8a9140744268eda139536d953a0"
     },
     "R/helpers/coach_context_ui.R": {
       "checksum": "6d8fbcbe7ddd7568045d2653a0a7bd00"
@@ -3143,6 +3156,9 @@
     },
     "R/helpers/debug_outputs.R": {
       "checksum": "916ed5e29ca8dcd1f5f3fd9b2d9730e9"
+    },
+    "R/helpers/faculty_access.R": {
+      "checksum": "59b41024d8afc6f022c51312b985c4dd"
     },
     "R/helpers/section_shell.R": {
       "checksum": "5a9ae4b0f21abe1eb1aa78b0902ef673"
@@ -3157,7 +3173,7 @@
       "checksum": "5ee73dcb2ebc13ffe5f49be707f665cb"
     },
     "R/modules/mod_coach_select.R": {
-      "checksum": "ea0481a53621cd87bfff2d296b5a4f3b"
+      "checksum": "c98fd8b24d23645c544443ba6e88e423"
     },
     "R/modules/mod_evaluations.R": {
       "checksum": "c9d9dfb45f5c19f85f2e4d924c6055f1"
@@ -3184,19 +3200,19 @@
       "checksum": "98ddea6237bbc932defa5d7543f86a46"
     },
     "R/modules/mod_login.R": {
-      "checksum": "ce56ab97dd1ed5c77d8cb0ea00f4ea42"
+      "checksum": "60ca4ca6f0e878527941f6be33f8fc0d"
     },
     "R/modules/mod_milestone_entry.R": {
-      "checksum": "c9053d9966bb1bd37b504aa45cda3f39"
+      "checksum": "8501fd7c03cb6de3bcd07fddad177cec"
     },
     "R/modules/mod_milestones.R": {
       "checksum": "e1c088564fdf78ad95f3c049838a5002"
     },
     "R/modules/mod_resident_table.R": {
-      "checksum": "de3c47c194bf46bcca2457038a19fe3e"
+      "checksum": "ec59f2bd68cd4712beafd556dedabaab"
     },
     "R/modules/mod_review_interface.R": {
-      "checksum": "129da18480c535ae71fb490505275e99"
+      "checksum": "d96569e2ad90aeb6b886ddb90c1dc53e"
     },
     "R/modules/mod_roadmap.R": {
       "checksum": "e20125bd31fe53adaf9e734767a9eeb8"
@@ -3238,7 +3254,7 @@
       "checksum": "2addde7c05ff2b12259117364ff53971"
     },
     "renv.lock": {
-      "checksum": "eb8cdd5db145f2de1a49d619e2b7eed2"
+      "checksum": "cb3abe429fe04368ab235ed5b8cae00b"
     },
     "tests/manual/smoke_pass1_modules.R": {
       "checksum": "5ce54898d79074f93b912cfbd99ea64a"
