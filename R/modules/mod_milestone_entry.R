@@ -274,7 +274,14 @@ output$prev_acgme_plot <- plotly::renderPlotly({
       "rating",
       period         = safe_period,
       initial_scores = initial_scores,
-      initial_descs  = initial_descs
+      initial_descs  = initial_descs,
+      # This module server lives for the whole login, so the rating state must
+      # reset whenever a different resident is opened. Without this, a coach
+      # reviewing two residents in the same period saw the first resident's
+      # ratings on the second (Atluri -> Cline, Dec 2026).
+      reset_key      = record_id,
+      # Coach ratings are saved by the review's Submit, not auto-saved.
+      complete_text  = "All 21 milestones rated — they'll be saved when you submit the review."
     )
 
     # Return reactive with milestone data (no auto-submission - parent handles it)
