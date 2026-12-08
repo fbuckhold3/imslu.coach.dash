@@ -1108,7 +1108,7 @@
       "description": {
         "Package": "gmed",
         "Title": "What the Package Does (One Line, Title Case)",
-        "Version": "0.0.7",
+        "Version": "0.0.9",
         "Authors@R": "\n    person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
         "Description": "What the package does (one paragraph).",
         "License": "MIT + file LICENSE",
@@ -1123,18 +1123,17 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "gmed",
         "RemoteUsername": "fbuckhold3",
-        "RemotePkgRef": "fbuckhold3/gmed@ffaafe15c9104386cce137faf26ea5bca7790f2b",
-        "RemoteRef": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
-        "RemoteSha": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
+        "RemoteRef": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
+        "RemoteSha": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
         "GithubRepo": "gmed",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
-        "GithubSHA1": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
+        "GithubRef": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
+        "GithubSHA1": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-07 15:58:17 UTC; home_base",
+        "Packaged": "2026-12-08 16:57:34 UTC; home_base",
         "Author": "First Last [aut, cre]",
         "Maintainer": "First Last <first.last@example.com>",
-        "Built": "R 4.6.0; ; 2026-12-07 15:58:18 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-08 16:57:34 UTC; unix"
       }
     },
     "gtable": {
@@ -3100,23 +3099,17 @@
     }
   },
   "files": {
-    ".gitignore": {
-      "checksum": "a6c1da70959de6db2eab323e2477596a"
-    },
     "app.R": {
-      "checksum": "f339be82aab45fb0c7577e106fdc719a"
+      "checksum": "143477ca1010421243a02c72593d84f8"
     },
     "CLAUDE.md": {
-      "checksum": "4cc3023477a20b9154ed12beef0eb0b6"
+      "checksum": "3f98c96a8dc462bd8282e1a7ab32d604"
     },
     "DEPLOYMENT.md": {
       "checksum": "3ae0f05b13529a99b224067392552a18"
     },
     "dev_setup.R": {
       "checksum": "f6af228117f281e4173548590e4309c3"
-    },
-    "docs/.DS_Store": {
-      "checksum": "194577a7e20bdcc7afbb718f502c134c"
     },
     "docs/design_spec_2025.md": {
       "checksum": "30a1ae79bc550e46993b1a80aaeeffae"
@@ -3127,17 +3120,11 @@
     "IMSLU_COACH_DASH_STRUCTURE.md": {
       "checksum": "adeb6c5a1ff2fdaf3b6234e4df357710"
     },
-    "imslu.coach.dash.Rproj": {
-      "checksum": "399311708132d13ff9756afdd939539c"
-    },
     "intro_app_backgup.R": {
       "checksum": "2d995ce28a451bb2179aed5e31203f9c"
     },
     "LICENSE": {
       "checksum": "3a5da46d6c9156f0b71c0348eace5cf2"
-    },
-    "manifest.json": {
-      "checksum": "cc03dfd2935e5c1f51eb854541de51db"
     },
     "period_structure_spec.md": {
       "checksum": "f67b34aa09986ee52b5e77edaf1f3b72"
@@ -3182,7 +3169,7 @@
       "checksum": "6aa75b4c39214d11fa3a45e65c89f418"
     },
     "R/modules/mod_goals.R": {
-      "checksum": "b33281ebd99d1b2434e507c1da1c2644"
+      "checksum": "81cdf99ad3dd8fe3f2c03ee0a192c326"
     },
     "R/modules/mod_grad_plan.R": {
       "checksum": "475dcfadbaa5f52f0caec1f8d2237fe6"
@@ -3212,7 +3199,7 @@
       "checksum": "ec59f2bd68cd4712beafd556dedabaab"
     },
     "R/modules/mod_review_interface.R": {
-      "checksum": "d96569e2ad90aeb6b886ddb90c1dc53e"
+      "checksum": "71c5466f32438f667746ec58f3de3d98"
     },
     "R/modules/mod_roadmap.R": {
       "checksum": "e20125bd31fe53adaf9e734767a9eeb8"
@@ -3221,7 +3208,7 @@
       "checksum": "1e597798f238419473a32552a650493c"
     },
     "R/modules/mod_second_review.R": {
-      "checksum": "3f83ffd00bc28113b96545c5c5c67626"
+      "checksum": "dff7758bf423e5254e0f8745d742a7d9"
     },
     "R/modules/mod_summary.R": {
       "checksum": "8a8aa0887f94fb7445e11969497b3553"
@@ -3254,7 +3241,7 @@
       "checksum": "2addde7c05ff2b12259117364ff53971"
     },
     "renv.lock": {
-      "checksum": "cb3abe429fe04368ab235ed5b8cae00b"
+      "checksum": "10665b1724ea3b0a2d1d2c476132579c"
     },
     "tests/manual/smoke_pass1_modules.R": {
       "checksum": "5ce54898d79074f93b912cfbd99ea64a"
@@ -3264,9 +3251,6 @@
     },
     "www/app.js": {
       "checksum": "c54972e9b5f2878bec6e46b389009899"
-    },
-    "www/milestones/.DS_Store": {
-      "checksum": "194577a7e20bdcc7afbb718f502c134c"
     },
     "www/milestones/ics1.png": {
       "checksum": "65c2d5169d71200a805c96405a33f4f1"
