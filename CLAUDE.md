@@ -117,7 +117,16 @@ _Last rewritten 2026-12-01 at main `eb10bff`._
 8. **Bootstrap 5.** Badge classes are `text-bg-*`, not BS4 `badge-*`.
 9. **Fonts.** Don't pass `base_font = "Inter"` to roundsui: it drops the
    fallback stack, so machines without Inter render a serif.
-10. **Preparedness labels** (`s_e_prep_*`) are hardcoded to match ind.dash's
+10. **Reopening a submitted Evaluation & ILP.** Once it's in, the form
+    picker becomes a notice ("submitted on …") with *Continue to
+    touch-base* / *Edit the submitted evaluation* (confirm modal, warns if
+    the second review is done). Resubmitting writes the same coach_rev /
+    milestone_entry instance. Every field in the submit payload is written
+    as-is, blanks included, so any field the eval form submits must be
+    pre-filled on reopen, or a resubmit erases it. `coach_mile_goal`
+    bit us here (Dec 2026); `mod_goals.R` now keeps the pre-Nov-2026
+    general comment.
+11. **Preparedness labels** (`s_e_prep_*`) are hardcoded to match ind.dash's
     `.PREP_LABELS`/`.PREP_SCALE`. The RDM dictionary labels are off by one.
     Keep the two apps in sync.
 

@@ -207,11 +207,13 @@ mod_review_interface_ui <- function(id, show_coach_switch = TRUE) {
     # they don't change how sections are marked done.
     div(
       style = "max-width: 1400px; margin: 0 auto;",
+      # P1-5: which coach form this sitting is (Evaluation & ILP / Touch-base).
+      # First on the page: once the evaluation is in, it's the notice that
+      # offers the touch-base or reopening the submitted evaluation.
+      uiOutput(ns("form_picker")),
       mod_roadmap_ui(ns("roadmap")),
       mod_gate_override_ui(ns("gate_data")),
-      mod_interim_note_ui(ns("thread")),
-      # P1-5: which coach form this sitting is (Evaluation & ILP / Touch-base)
-      uiOutput(ns("form_picker"))
+      mod_interim_note_ui(ns("thread"))
     ),
 
     # Sticky progress bar \u2014 sections-as-pills + percentage + bar
@@ -468,19 +470,108 @@ mod_review_interface_server <- function(id, selected_resident, rdm_data, current
       coach_note_saved_value(rd, "coach_rev_complete") %in% c("2", "Complete") ||
         nzchar(trimws(coach_note_saved_value(rd, "coach_ilp_final")))
     })
+    # Reopening a submitted Evaluation & ILP (Dec 2026: a coach couldn't find
+    # the way back in to fix ratings). Once the evaluation is in, the form
+    # picker becomes a notice that defaults to the touch-base; "Edit the
+    # submitted evaluation" asks for confirmation, then switches to the
+    # evaluation form, pre-filled from the saved review. Resubmitting writes
+    # to the same coach_rev / milestone_entry instance, so it replaces the
+    # earlier version. This server lives for the whole login (trap #5), so
+    # the editing flag resets whenever the resident or period changes.
+    editing_eval <- reactiveVal(FALSE)
+    observeEvent(list(rid_r(), current_period()), editing_eval(FALSE))
+
+    eval_saved_date <- reactive({
+      v <- coach_note_saved_value(resident_data(), "coach_date")
+      d <- suppressWarnings(as.Date(v))
+      if (is.na(d)) "" else sprintf("%s %d, %s", format(d, "%b"), as.integer(format(d, "%d")), format(d, "%Y"))
+    })
+    second_done <- reactive({
+      isTRUE(tryCatch(
+        check_second_review_complete(rdm_data()$all_forms, rid_r(),
+                                     PERIOD_NAMES[current_period() + 1]),
+        error = function(e) FALSE))
+    })
+
     output$form_picker <- renderUI({
       if (!is_split()) return(NULL)
-      done <- eval_done()
-      div(class = "card mb-3",
+      done    <- eval_done()
+      editing <- done && isTRUE(editing_eval())
+      # The radio is the single source of truth for which form shows (the
+      # section panels and submit row read input$form). Once the evaluation
+      # is in, it's kept hidden and driven by the buttons below.
+      picker <- radioButtons(ns("form"), NULL, inline = TRUE,
+                             choices = c("Evaluation & ILP" = "eval", "Touch-base" = "touch"),
+                             selected = if (!done || editing) "eval" else "touch")
+      if (!done) {
+        return(div(class = "card mb-3",
           div(class = "card-body", style = "padding: 10px 14px;",
               tags$strong("Coach form for this meeting"),
-              radioButtons(ns("form"), NULL, inline = TRUE,
-                           choices = c("Evaluation & ILP" = "eval", "Touch-base" = "touch"),
-                           selected = if (done) "touch" else "eval"),
+              picker,
               tags$div(class = "text-muted small",
-                       if (done) "Evaluation & ILP is submitted for this period. Touch-base is the follow-up meeting: wellness, scholarship, career and an ILP check-in."
-                       else "Evaluation & ILP comes first (milestones, ILP, completion; the second review reads it). Touch-base is the later follow-up meeting.")))
+                       "Evaluation & ILP comes first (milestones, ILP, completion; the second review reads it). Touch-base is the later follow-up meeting."))))
+      }
+      period_name <- PERIOD_NAMES[current_period() + 1]
+      when <- eval_saved_date()
+      when_txt <- if (nzchar(when)) paste0(" on ", when) else ""
+      if (editing) {
+        div(class = "alert alert-warning mb-3", role = "alert",
+            style = "display: flex; align-items: center; gap: 12px; flex-wrap: wrap;",
+            div(style = "display: none;", picker),
+            div(style = "flex: 1 1 320px;",
+                icon("pen-to-square"), " ",
+                tags$strong("Editing a submitted evaluation. "),
+                sprintf("Submitting replaces the %s Evaluation & ILP saved%s.",
+                        period_name, when_txt)),
+            actionButton(ns("back_to_touch"), "Back to touch-base",
+                         class = "btn btn-outline-secondary btn-sm",
+                         icon = icon("arrow-left")))
+      } else {
+        div(class = "alert alert-info mb-3", role = "status",
+            style = "display: flex; align-items: center; gap: 12px; flex-wrap: wrap;",
+            div(style = "display: none;", picker),
+            div(style = "flex: 1 1 320px;",
+                icon("circle-check"), " ",
+                tags$strong(sprintf("%s Evaluation & ILP was submitted%s.", period_name, when_txt)),
+                " Today's meeting is the touch-base: wellness, scholarship, career and an ILP check-in."),
+            div(style = "display: flex; gap: 8px; flex-wrap: wrap;",
+                actionButton(ns("go_touch"), "Continue to touch-base",
+                             class = "btn btn-primary btn-sm", icon = icon("arrow-down")),
+                actionButton(ns("edit_eval"), "Edit the submitted evaluation",
+                             class = "btn btn-outline-secondary btn-sm",
+                             icon = icon("pen-to-square"))))
+      }
     })
+
+    observeEvent(input$go_touch, {
+      session$sendCustomMessage("coach_scroll_to", "wellness")
+    }, ignoreInit = TRUE)
+
+    observeEvent(input$edit_eval, {
+      period_name <- PERIOD_NAMES[current_period() + 1]
+      showModal(modalDialog(
+        title = tagList(icon("pen-to-square"), " Edit the submitted evaluation?"),
+        easyClose = TRUE,
+        p(sprintf("This reopens the %s Evaluation & ILP, filled in with what was submitted%s.",
+                  period_name,
+                  if (nzchar(eval_saved_date())) paste0(" on ", eval_saved_date()) else "")),
+        p("When you submit, your changes replace the saved milestone ratings, ILP and notes for this period."),
+        if (second_done())
+          div(class = "alert alert-warning mb-0",
+              icon("triangle-exclamation"), " ",
+              "The second review for this period is already done, so the second reviewer read the earlier version. Let them know if your changes matter for their review."),
+        footer = tagList(
+          modalButton("Cancel"),
+          actionButton(ns("confirm_edit_eval"), "Edit evaluation", class = "btn-primary"))
+      ))
+    }, ignoreInit = TRUE)
+
+    observeEvent(input$confirm_edit_eval, {
+      removeModal()
+      editing_eval(TRUE)
+    }, ignoreInit = TRUE)
+
+    observeEvent(input$back_to_touch, editing_eval(FALSE), ignoreInit = TRUE)
     form_r <- reactive({
       if (!is_split()) return("eval")
       f <- input$form
@@ -1216,6 +1307,8 @@ mod_review_interface_server <- function(id, selected_resident, rdm_data, current
 
         # Check results
         if (coach_result$success && milestone_result$success) {
+          # A reopened evaluation is closed again once it's resubmitted.
+          editing_eval(FALSE)
           # Show success modal with summary
           showModal(modalDialog(
             title = tagList(

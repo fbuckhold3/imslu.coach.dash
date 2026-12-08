@@ -250,6 +250,17 @@ mod_goals_server <- function(id, resident_data, current_period, app_data, app_da
           paste0(.COACH_GOAL_TAGS[[d]], if (nzchar(gl)) paste0(" (", gl, ")"), ": ")
         }, character(1))
         combined <- paste(paste0(lbl, notes)[nzchar(notes)], collapse = "\n\n")
+        # A review saved before per-goal notes (Nov 2026) has only the general
+        # comment in coach_mile_goal. When such a review is reopened and
+        # resubmitted, keep that comment instead of overwriting it with the
+        # (empty or new) per-goal notes.
+        rd <- resident_data()
+        old_general <- trimws(coach_note_saved_value(rd, "coach_mile_goal"))
+        had_goal_notes <- any(vapply(.COACH_GOAL_FIELDS, function(fl)
+          nzchar(coach_note_saved_value(rd, fl)), logical(1)))
+        if (nzchar(old_general) && !had_goal_notes)
+          combined <- if (!nzchar(combined)) old_general
+                      else paste0(combined, "\n\nEarlier general comment: ", old_general)
         out <- as.list(stats::setNames(notes, unname(.COACH_GOAL_FIELDS)))
         out$coach_mile_goal <- combined
         # Done when every goal the resident set has a note (or, with no goals
