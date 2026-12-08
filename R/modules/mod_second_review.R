@@ -195,7 +195,22 @@ mod_second_review_ui <- function(id) {
         )
       ),
 
-      # Section 3: Second Reviewer Entry
+      # Section 3: Plus / Delta feedback from faculty assessments
+      div(
+        class = "card mb-4",
+        div(
+          class = "card-header",
+          h4(class = "mb-0", icon("comments"), " Plus / Delta Feedback")
+        ),
+        div(
+          class = "card-body",
+          p(class = "text-muted", style = "font-size: 14px;",
+            "Faculty plus/delta comments for this resident. Click an evaluation to see the full feedback."),
+          gmed::mod_plus_delta_table_ui(ns("plus_delta"), title = NULL)
+        )
+      ),
+
+      # Section 4: Second Reviewer Entry
       div(
         class = "card mb-4",
         div(
@@ -519,6 +534,31 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
       }
     })
 
+    # Plus/delta table: full assessment data, filtered by record_id inside
+    # the gmed module (same source as the coach Evaluations section).
+    plus_delta_data <- reactive({
+      req(rdm_data())
+      forms <- rdm_data()$all_forms
+      if (!is.null(forms) && "assessment" %in% names(forms)) forms$assessment else data.frame()
+    })
+    plus_delta_record_id <- reactive({
+      req(selected_resident())
+      selected_resident()$record_id
+    })
+    gmed::mod_plus_delta_table_server(
+      "plus_delta",
+      rdm_data = plus_delta_data,
+      record_id = plus_delta_record_id
+    )
+
+    # Fired by the success modal's "Return to Resident Table" button; the
+    # parent app navigates back and refreshes data so the check mark shows.
+    post_submit_return_rv <- reactiveVal(0)
+    observeEvent(input$return_to_table, {
+      removeModal()
+      post_submit_return_rv(post_submit_return_rv() + 1)
+    })
+
     # Back to table button
     back_to_table_clicked <- reactive({
       input$back_to_table
@@ -712,11 +752,6 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
             )
           ))
 
-          # Handle return to table button
-          observeEvent(input$return_to_table, {
-            removeModal()
-          })
-
         } else {
           showNotification(
             tagList(
@@ -746,7 +781,8 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
     # Return reactive values
     return(
       list(
-        back_to_table_clicked = back_to_table_clicked
+        back_to_table_clicked = back_to_table_clicked,
+        post_submit_return    = post_submit_return_rv
       )
     )
   })

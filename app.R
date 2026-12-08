@@ -317,6 +317,14 @@ server <- function(input, output, session) {
     app_state$current_view <- "resident_table"
   }, ignoreInit = TRUE, ignoreNULL = TRUE)
 
+  # "Return to Resident Table" — second review success modal. Refresh so the
+  # second-review check mark updates.
+  observeEvent(second_review_interface$post_submit_return(), {
+    resident_selection$clear_selection()
+    app_state$current_view <- "resident_table"
+    trigger_data_refresh()
+  }, ignoreInit = TRUE, ignoreNULL = TRUE)
+
   # "Change Coach" — primary review interface (leadership only; the button
   # is hidden for regular coaches and this guard blocks it server-side)
   observeEvent(review_interface$change_coach_clicked(), {
