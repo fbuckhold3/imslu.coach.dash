@@ -47,6 +47,9 @@ body {
 /* ── Cards, wells and panels used by section modules ───────────────────── */
 .card,
 .well {
+  /* Bootstrap colors cards with its compiled (light-only) body color, so
+     without this, card text stays dark in dark mode. */
+  color: var(--roundsui-ink, #13161F);
   background: var(--roundsui-surface, #FFFFFF);
   border: 1px solid var(--roundsui-border, #E2E5EC);
   border-radius: var(--roundsui-radius-md, 10px);
@@ -127,7 +130,32 @@ body {
   font-size: 0.7rem !important;
 }
 
+/* Bootstrap's muted text is also light-only; follow the token instead. */
+.text-muted {
+  color: var(--roundsui-ink-muted, #5B6472) !important;
+}
+
 /* ── Tables ────────────────────────────────────────────────────────────── */
+/* Row colors come from Bootstrap's light-only defaults; map them to tokens
+   (light mode looks the same, dark mode gets dark rows). */
+.table {
+  --bs-table-color: var(--roundsui-ink, #13161F);
+  --bs-table-bg: var(--roundsui-ground, #F6F7FA);
+  --bs-table-border-color: var(--roundsui-border, #E2E5EC);
+  --bs-table-striped-color: var(--roundsui-ink, #13161F);
+  --bs-table-hover-color: var(--roundsui-ink, #13161F);
+}
+/* roundsui_datatable() highlights columns with an inline light accent tint
+   (e.g. the plus/delta table); swap in the token so dark mode stays legible. */
+.dataTables_wrapper td[style*="background-color"] {
+  background-color: var(--roundsui-accent-tint, #EAEFFC) !important;
+  color: var(--roundsui-ink, #13161F);
+}
+/* gmed's plus/delta summary footer sets light-only colors inline. */
+[id$="plus_delta-table_summary"] > div {
+  color: var(--roundsui-ink-muted, #5B6472) !important;
+  border-top-color: var(--roundsui-border, #E2E5EC) !important;
+}
 .table thead th {
   background: var(--roundsui-surface-2, #FBFBFD);
   color: var(--roundsui-ink-muted, #5B6472);
@@ -153,6 +181,11 @@ body {
 }
 
 /* ── Inputs ────────────────────────────────────────────────────────────── */
+.form-control {
+  background-color: var(--roundsui-ground, #F6F7FA);
+  color: var(--roundsui-ink, #13161F);
+  border-color: var(--roundsui-border-strong, #CBD0DB);
+}
 textarea.form-control:focus,
 .form-control:focus {
   border-color: var(--roundsui-focus, #3355D8);
