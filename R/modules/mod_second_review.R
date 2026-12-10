@@ -26,28 +26,30 @@ SR_MILESTONE_CODES <- c("pc1", "pc2", "pc3", "pc4", "pc5", "pc6",
                         "prof1", "prof2", "prof3", "prof4",
                         "ics1", "ics2", "ics3")
 
+# Titles match gmed's get_milestone_label() (IM Milestones 2.0), which isn't
+# exported; keep the two in sync.
 SR_MILESTONE_LABELS <- c(
-  pc1 = "PC1: Gathers and synthesizes essential information",
-  pc2 = "PC2: Prioritizes differential diagnosis",
-  pc3 = "PC3: Manages patients with progressive responsibility",
-  pc4 = "PC4: Demonstrates skill in performing procedures",
-  pc5 = "PC5: Requests consultations effectively",
-  pc6 = "PC6: Provides appropriate role modeling",
-  mk1 = "MK1: Core knowledge for effective patient care",
-  mk2 = "MK2: Knowledge of diagnostic testing and procedures",
-  mk3 = "MK3: Scholarly activities",
-  sbp1 = "SBP1: Works effectively within healthcare system",
-  sbp2 = "SBP2: Coordinates care with other healthcare professionals",
-  sbp3 = "SBP3: Incorporates cost-awareness",
-  pbl1 = "PBLI1: Identifies strengths and gaps in knowledge",
-  pbl2 = "PBLI2: Uses information technology for learning",
-  prof1 = "PROF1: Demonstrates compassion and respect",
-  prof2 = "PROF2: Demonstrates accountability to patients and society",
-  prof3 = "PROF3: Manages conflicts of interest",
-  prof4 = "PROF4: Demonstrates self-awareness and help-seeking",
-  ics1 = "ICS1: Communicates effectively with patients and families",
-  ics2 = "ICS2: Maintains comprehensive, accurate records",
-  ics3 = "ICS3: Communicates effectively with healthcare team"
+  pc1 = "PC1: History",
+  pc2 = "PC2: Physical Examination",
+  pc3 = "PC3: Clinical Reasoning",
+  pc4 = "PC4: Patient Management - Inpatient",
+  pc5 = "PC5: Patient Management - Outpatient",
+  pc6 = "PC6: Digital Health",
+  mk1 = "MK1: Applied Foundational Sciences",
+  mk2 = "MK2: Therapeutic Knowledge",
+  mk3 = "MK3: Knowledge of Diagnostic Testing",
+  sbp1 = "SBP1: Patient Safety and Quality Improvement",
+  sbp2 = "SBP2: System Navigation for Patient-Centered Care",
+  sbp3 = "SBP3: Physician Role in Health Care Systems",
+  pbl1 = "PBLI1: Evidence-Based and Informed Practice",
+  pbl2 = "PBLI2: Reflective Practice and Commitment to Personal Growth",
+  prof1 = "PROF1: Professional Behavior",
+  prof2 = "PROF2: Ethical Principles",
+  prof3 = "PROF3: Accountability/Conscientiousness",
+  prof4 = "PROF4: Knowledge of Systemic and Individual Factors of Well-Being",
+  ics1 = "ICS1: Patient- and Family-Centered Communication",
+  ics2 = "ICS2: Interprofessional and Team Communication",
+  ics3 = "ICS3: Communication within Health Care Systems"
 )
 
 # Short axis label: "pbl1" -> "PBLI1"
