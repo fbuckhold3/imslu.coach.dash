@@ -70,9 +70,31 @@ sr_extract_ratings <- function(df, suffix = "") {
   out
 }
 
-# Overlaid spider: resident self (dashed), coach (filled), second-reviewer
-# adjusted (solid, only when something was changed).
-sr_milestone_spider <- function(self, coach, adjusted = NULL) {
+# Program median of coach (milestone_entry) ratings for one period, from
+# rdm_data$historical_medians: the cached medians in Phase 1, the freshly
+# computed ones after Phase 2. Both keep prog_mile_period as the raw REDCap
+# code, so match on that (local 0 = REDCap 7) and fall back to gmed's
+# period_name label. Returns all-NA when the medians are unavailable.
+sr_period_medians <- function(hist_medians, period_num) {
+  empty <- sr_extract_ratings(NULL)
+  m <- tryCatch(hist_medians[["milestone_entry"]]$medians, error = function(e) NULL)
+  if (is.null(m) || !is.data.frame(m) || nrow(m) == 0) return(empty)
+  pn <- suppressWarnings(as.integer(period_num))
+  if (length(pn) != 1 || is.na(pn)) return(empty)
+  code <- if (identical(pn, 0L)) 7L else pn
+  label <- if (code == 7L) "Intern Intro" else unname(get_period_name(pn))
+  hit <- rep(FALSE, nrow(m))
+  if ("prog_mile_period" %in% names(m))
+    hit <- as.character(m$prog_mile_period) %in% c(as.character(code), label)
+  if (!any(hit) && "period_name" %in% names(m))
+    hit <- as.character(m$period_name) %in% label
+  if (!any(hit)) return(empty)
+  sr_extract_ratings(as.data.frame(m[which(hit)[1], , drop = FALSE]), "")
+}
+
+# Overlaid spider: resident self (dashed), program median (dotted), coach
+# (filled), second-reviewer adjusted (solid, only when something was changed).
+sr_milestone_spider <- function(self, coach, adjusted = NULL, median = NULL) {
   if (all(is.na(self)) && all(is.na(coach))) {
     return(plotly::plotly_empty() %>%
              plotly::add_annotations(text = "No milestone ratings for this period yet",
@@ -89,6 +111,12 @@ sr_milestone_spider <- function(self, coach, adjusted = NULL) {
       name = "Resident self-rating",
       line = list(color = cl$ink_muted, width = 2, dash = "dash"),
       marker = list(size = 6, color = cl$ink_muted))
+  if (!is.null(median) && any(!is.na(median)))
+    p <- p %>% plotly::add_trace(
+      r = close(unname(median)), theta = close(codes), mode = "lines+markers",
+      name = "Program median",
+      line = list(color = cl$warning, width = 2, dash = "dot"),
+      marker = list(size = 5, color = cl$warning))
   if (any(!is.na(coach)))
     p <- p %>% plotly::add_trace(
       r = close(unname(coach)), theta = close(codes), mode = "lines+markers", fill = "toself",
@@ -184,12 +212,13 @@ mod_second_review_ui <- function(id) {
         )
       ),
 
-      # Section 2: Coach ILP Final Comments
+      # Section 2: ILP goals (resident's selections + coach's notes) and the
+      # coach's finalized ILP
       div(
         class = "card mb-4",
         div(
           class = "card-header",
-          h4(class = "mb-0", icon("clipboard"), " Coach ILP Final Comments")
+          h4(class = "mb-0", icon("clipboard"), " ILP Goals & Coach Plan")
         ),
         div(
           class = "card-body",
@@ -344,6 +373,12 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
       sr_extract_ratings(coach_entry_row(), "")
     })
 
+    # Program median of coach ratings for this period (all-NA if unavailable)
+    median_ratings <- reactive({
+      req(rdm_data(), current_period())
+      sr_period_medians(rdm_data()$historical_medians, current_period())
+    })
+
     # Second reviewer's numbers: the typed value where valid, otherwise the
     # coach's value (so an untouched row counts as agreement).
     adjusted_ratings <- reactive({
@@ -380,14 +415,16 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
     })
 
     output$milestone_spider <- plotly::renderPlotly({
-      sr_milestone_spider(self_ratings(), coach_ratings(), adjusted_ratings())
+      sr_milestone_spider(self_ratings(), coach_ratings(), adjusted_ratings(),
+                          median = median_ratings())
     })
 
     output$milestone_compare_table <- renderUI({
       self <- self_ratings()
       coach <- coach_ratings()
+      med <- median_ratings()
       has_coach <- any(!is.na(coach))
-      fmt <- function(x) if (is.na(x)) "—" else format(x)
+      fmt <- function(x) if (is.na(x)) "—" else format(round(x, 1))
 
       tagList(
         if (!has_coach) div(
@@ -402,6 +439,9 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
             tags$th("Milestone"),
             tags$th(style = "text-align:center; width: 70px;", "Self"),
             tags$th(style = "text-align:center; width: 70px;", "Coach"),
+            tags$th(style = "text-align:center; width: 70px;",
+                    title = "Program median of coach ratings for this period",
+                    "Median"),
             tags$th(style = "text-align:center; width: 100px;", "Second Reviewer")
           )),
           tags$tbody(lapply(SR_MILESTONE_CODES, function(code) {
@@ -412,6 +452,8 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
               tags$td(style = "text-align:center; vertical-align: middle;", fmt(self[[code]])),
               tags$td(style = "text-align:center; vertical-align: middle; font-weight: 600;",
                       fmt(coach[[code]])),
+              tags$td(style = "text-align:center; vertical-align: middle; color: var(--roundsui-ink-muted);",
+                      fmt(med[[code]])),
               tags$td(
                 style = "vertical-align: middle;",
                 if (has_coach) numericInput(
@@ -455,33 +497,65 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
       }
     }, ignoreNULL = FALSE, ignoreInit = TRUE)
 
-    # Display coach ILP final comments
+    # ILP goals for this period (the resident's milestone + target level +
+    # plan from the ilp form, with the coach's per-goal note from coach_rev),
+    # then the coach's finalized ILP (coach_ilp_final). Goal parsing reuses
+    # coach_ilp_goals() from mod_goals.R, same as the coach's ILP section.
     output$coach_ilp_display <- renderUI({
       req(resident_data())
+      cp <- resident_data()$current_period
+      coach_rev <- cp$coach_rev
+      faint <- function(txt) tags$em(style = "color: var(--roundsui-ink-faint);", txt)
+      kicker <- "font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color: var(--roundsui-ink-muted);"
 
-      curr_data <- resident_data()$current_period$coach_rev
+      goals <- coach_ilp_goals(cp$ilp)
+      has_goals <- any(vapply(goals, function(x) nzchar(x$goal), logical(1)))
+      goal_notes <- vapply(.COACH_GOAL_FIELDS, function(f) ctx_val(coach_rev, f), character(1))
+      general_note <- ctx_val(coach_rev, "coach_mile_goal")
+      final_ilp <- ctx_val(coach_rev, "coach_ilp_final")
 
-      if (is.null(curr_data) || nrow(curr_data) == 0) {
-        return(
-          p(style = "font-style: italic; color: var(--roundsui-ink-faint);",
-            "No coach review available for this period")
-        )
+      goals_ui <- if (!has_goals) {
+        p(faint("No ILP goals on file for this period."))
+      } else {
+        tagList(lapply(goals, function(x) {
+          note <- goal_notes[[x$domain]]
+          div(class = "mb-3 pb-2", style = "border-bottom: 1px solid var(--roundsui-border);",
+            div(style = kicker, x$domain_label),
+            if (nzchar(x$goal))
+              div(style = "font-weight:700; margin:2px 0;",
+                  x$goal, if (nzchar(x$level)) paste0(" \u00b7 target level ", x$level))
+            else div(faint("No goal set.")),
+            if (nzchar(x$how))
+              div(style = "font-size:0.9rem; white-space:pre-wrap;",
+                  tags$span(class = "text-muted", "Resident's plan: "), x$how),
+            div(style = "font-size:0.9rem; white-space:pre-wrap; margin-top:2px;",
+                tags$span(class = "text-muted", "Coach's note: "),
+                if (nzchar(note)) note else faint("none")))
+        }))
       }
 
-      coach_ilp <- curr_data$coach_ilp_final[1]
+      # Older reviews (before per-goal notes, Nov 2026) and Intern Intro only
+      # have the one combined note. Show it when there are no per-goal notes.
+      general_ui <- if (!any(nzchar(goal_notes)) && nzchar(general_note))
+        div(class = "mb-3",
+            div(style = kicker, "Coach's notes on goals"),
+            p(style = "white-space: pre-wrap; margin:2px 0;", general_note))
 
-      if (is.na(coach_ilp) || coach_ilp == "") {
-        return(
-          p(style = "font-style: italic; color: var(--roundsui-ink-faint);",
-            "Coach has not entered ILP final comments yet")
+      final_ui <- div(
+        class = "mt-3",
+        div(style = kicker, "Coach's finalized ILP"),
+        if (is.null(coach_rev) || nrow(coach_rev) == 0)
+          p(faint("No coach review available for this period"))
+        else if (!nzchar(final_ilp))
+          p(faint("Coach has not entered the finalized ILP yet"))
+        else div(
+          class = "well",
+          style = "background-color: var(--roundsui-surface-2); padding: 15px; border: 1px solid var(--roundsui-border); margin-top: 4px;",
+          p(style = "white-space: pre-wrap; margin-bottom: 0;", final_ilp)
         )
-      }
-
-      div(
-        class = "well",
-        style = "background-color: var(--roundsui-surface-2); padding: 15px; border: 1px solid var(--roundsui-border);",
-        p(style = "white-space: pre-wrap;", coach_ilp)
       )
+
+      tagList(goals_ui, general_ui, final_ui)
     })
 
     # Inputs pre-filled from a saved second_review for this period, so
