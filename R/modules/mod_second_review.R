@@ -455,6 +455,18 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
       }
     }, ignoreNULL = FALSE, ignoreInit = TRUE)
 
+    # ...and keep it at "No": switching back to "Yes" while ratings are
+    # changed would record agreement and skip the required explanation.
+    observeEvent(input$second_approve, {
+      if (identical(input$second_approve, "1") && !is.null(milestone_changes())) {
+        updateRadioButtons(session, "second_approve", selected = "0")
+        showNotification(
+          "You changed milestone ratings, so the answer stays \"No\". Set the ratings back to the coach's values to agree.",
+          type = "warning", duration = 6
+        )
+      }
+    }, ignoreInit = TRUE)
+
     # Display coach ILP final comments
     output$coach_ilp_display <- renderUI({
       req(resident_data())
@@ -599,6 +611,17 @@ mod_second_review_server <- function(id, selected_resident, rdm_data, current_pe
       }
 
       changes <- milestone_changes()
+
+      # Changed ratings can't be submitted as agreement (backstop for the
+      # observer above).
+      if (!is.null(changes) && identical(input$second_approve, "1")) {
+        updateRadioButtons(session, "second_approve", selected = "0")
+        showNotification(
+          "You changed milestone ratings, so please answer \"No\" and explain the changes.",
+          type = "warning", duration = 6
+        )
+        return()
+      }
 
       # If disagree, require milestone comments
       if (input$second_approve == "0") {
